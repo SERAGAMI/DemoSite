@@ -16,6 +16,10 @@ const translations = {
     flower_picks:"Выбор флориста",bouquet_pink:"Нежный рассвет",bouquet_white:"Белая история",bouquet_spring:"Весенний свет",
     flower_story_kicker:"О мастерской",flower_story_title:"Без повторов.<br>Без шаблонов.",flower_story_text:"Мы собираем композицию вокруг человека, а не вокруг коробки. Каждая форма и цветовая нота имеют смысл.",
     ask_florist:"Задать вопрос флористу →",flower_footer:"Пн—Вс · с 09:00 до 21:00 · Бишкек",order_whatsapp:"Заказать в WhatsApp",
+    flower_request_kicker:"FLEUR / ЗАПРОС",flower_request_title:"Заказать букет",furniture_request_kicker:"FORM / ЗАПРОС",
+    furniture_request_title:"Выбрать мебель",request_name:"Имя",request_contact:"Контакт для связи",request_item:"Предмет или комментарий",
+    request_message:"Комментарий",request_prepare:"Подготовить запрос",request_local_notice:"Форма работает локально: данные не отправляются и не сохраняются.",
+    request_prepared:"Запрос подготовлен локально. Для отправки используйте прямой канал связи магазина.",
     furniture:"Мебель",furniture_kicker:"НОВАЯ КОЛЛЕКЦИЯ / 2026",furniture_title:"Пространство<br>с правильными<br><i>линиями.</i>",
     view_catalog:"Смотреть коллекцию",furniture_material:"Дуб · буковый шпон · натуральная ткань",furniture_edit:"Коллекция 01",
     furniture_selected:"Предметы для дома",product_sofa:"Диван Line",product_table:"Стол Atelier",product_chair:"Стул Frame",
@@ -37,6 +41,10 @@ const translations = {
     flower_picks:"Florist's choice",bouquet_pink:"Soft sunrise",bouquet_white:"White story",bouquet_spring:"Spring light",
     flower_story_kicker:"The workshop",flower_story_title:"Never repeated.<br>Never generic.",flower_story_text:"We build each composition around a person, not around a box. Every shape and color has meaning.",
     ask_florist:"Ask the florist →",flower_footer:"Mon—Sun · 09:00—21:00 · Bishkek",order_whatsapp:"Order on WhatsApp",
+    flower_request_kicker:"FLEUR / REQUEST",flower_request_title:"Order flowers",furniture_request_kicker:"FORM / REQUEST",
+    furniture_request_title:"Choose furniture",request_name:"Name",request_contact:"Contact",request_item:"Item or room",
+    request_message:"Message",request_prepare:"Prepare request",request_local_notice:"This local form does not send or store any data.",
+    request_prepared:"Request prepared locally. Use a direct store contact channel to send it.",
     furniture:"Furniture",furniture_kicker:"NEW COLLECTION / 2026",furniture_title:"Space with<br>the right<br><i>lines.</i>",
     view_catalog:"View collection",furniture_material:"Oak · beech veneer · natural textile",furniture_edit:"Collection 01",
     furniture_selected:"Pieces for the home",product_sofa:"Line sofa",product_table:"Atelier table",product_chair:"Frame chair",
@@ -58,6 +66,10 @@ const translations = {
     flower_picks:"플로리스트 추천",bouquet_pink:"부드러운 새벽",bouquet_white:"화이트 스토리",bouquet_spring:"봄빛",
     flower_story_kicker:"워크숍 소개",flower_story_title:"반복 없음.<br>틀에 박힌 디자인 없음.",flower_story_text:"상자보다 사람을 먼저 생각합니다. 모든 형태와 색에는 의미가 있습니다.",
     ask_florist:"플로리스트에게 문의 →",flower_footer:"월—일 · 09:00—21:00 · 비슈케크",order_whatsapp:"WhatsApp으로 주문",
+    flower_request_kicker:"FLEUR / 요청",flower_request_title:"꽃다발 주문",furniture_request_kicker:"FORM / 요청",
+    furniture_request_title:"가구 선택",request_name:"이름",request_contact:"연락처",request_item:"제품 또는 방",
+    request_message:"메시지",request_prepare:"요청 준비",request_local_notice:"이 폼은 로컬로만 동작하며 데이터를 보내거나 저장하지 않습니다.",
+    request_prepared:"요청이 로컬에 준비되었습니다. 매장에 직접 보내세요.",
     furniture:"가구",furniture_kicker:"신규 컬렉션 / 2026",furniture_title:"올바른<br>라인의<br><i>공간.</i>",
     view_catalog:"컬렉션 보기",furniture_material:"오크 · 너도밤나무 베니어 · 천연 직물",furniture_edit:"컬렉션 01",
     furniture_selected:"집을 위한 가구",product_sofa:"라인 소파",product_table:"아틀리에 테이블",product_chair:"프레임 의자",
@@ -79,6 +91,10 @@ const translations = {
     flower_picks:"Флорист тандоосу",bouquet_pink:"Жумшак таң",bouquet_white:"Ак окуя",bouquet_spring:"Көктөм нуру",
     flower_story_kicker:"Шеберчилик",flower_story_title:"Кайталоо жок.<br>Шаблон жок.",flower_story_text:"Ар бир композицияны куту эмес, адамга ылайык жыйнабыз.",
     ask_florist:"Флористке суроо →",flower_footer:"Дш—Жк · 09:00—21:00 · Бишкек",order_whatsapp:"WhatsApp аркылуу заказ",
+    flower_request_kicker:"FLEUR / СУРОО",flower_request_title:"Букет заказ кылуу",furniture_request_kicker:"FORM / СУРОО",
+    furniture_request_title:"Эмерек тандоо",request_name:"Аты",request_contact:"Байланыш",request_item:"Буюм же бөлмө",
+    request_message:"Комментарий",request_prepare:"Суроо даярдоо",request_local_notice:"Форма локалдык иштейт: маалымат жөнөтүлбөйт жана сакталбайт.",
+    request_prepared:"Суроо локалдык даярдалды. Жөнөтүү үчүн магазиндин түз каналын колдонуңуз.",
     furniture:"Эмерек",furniture_kicker:"ЖАҢЫ КОЛЛЕКЦИЯ / 2026",furniture_title:"Туура сызыктар<br>менен<br><i>мейкиндик.</i>",
     view_catalog:"Коллекцияны көрүү",furniture_material:"Эмен · бук капталка · табигый кездеме",furniture_edit:"Коллекция 01",
     furniture_selected:"Үй үчүн буюмдар",product_sofa:"Line диван",product_table:"Atelier стол",product_chair:"Frame отургуч",
@@ -143,14 +159,40 @@ languageSelect.addEventListener("change", function () {
   applyLanguage(languageSelect.value);
 });
 
-const initialTheme = ["barber","flowers","furniture"].includes(location.hash.slice(1))
-  ? location.hash.slice(1)
-  : "barber";
+function themeFromHash() {
+  const hashTheme = location.hash.slice(1).split("/")[0].split(":")[0];
+  return ["barber","flowers","furniture"].includes(hashTheme) ? hashTheme : "barber";
+}
+
+const initialTheme = themeFromHash();
 setTheme(initialTheme, false);
 applyLanguage(savedLanguage);
 
-window.addEventListener("popstate", function () {
-  setTheme(location.hash.slice(1), false);
+const initialHashParts = location.hash.slice(1).split("/");
+if (initialHashParts[1]) {
+  const initialTarget = document.getElementById(initialHashParts[1]);
+  if (initialTarget) requestAnimationFrame(function () {
+    initialTarget.scrollIntoView({ behavior: "auto", block: "start" });
+  });
+}
+
+function syncThemeFromLocation() {
+  setTheme(themeFromHash(), false);
+}
+
+window.addEventListener("popstate", syncThemeFromLocation);
+window.addEventListener("hashchange", syncThemeFromLocation);
+
+document.querySelectorAll('.site-page a[href^="#"]').forEach(function (link) {
+  link.addEventListener("click", function (event) {
+    const page = link.closest("[data-theme-page]");
+    const targetId = link.getAttribute("href").slice(1);
+    const target = document.getElementById(targetId);
+    if (!page || !target) return;
+    event.preventDefault();
+    history.replaceState(null, "", "#" + page.dataset.themePage + "/" + targetId);
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 });
 
 const bookingForm = document.querySelector("#booking-form");
@@ -176,4 +218,32 @@ bookingForm.addEventListener("submit", function (event) {
   const text = [greeting, labels[0] + ": " + name, labels[1] + ": " + phone, labels[2] + ": " + time].join("\n");
   window.open(whatsappUrl(text), "_blank", "noopener,noreferrer");
   bookingForm.reset();
+});
+
+document.querySelectorAll("[data-open-request]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    const type = button.dataset.openRequest;
+    const dialog = document.getElementById(type === "flower" ? "flower-request-dialog" : "furniture-request-dialog");
+    const itemInput = document.getElementById(type === "flower" ? "flower-request-item" : "furniture-request-item");
+    if (itemInput && button.dataset.requestItem) itemInput.value = button.dataset.requestItem;
+    if (dialog && typeof dialog.showModal === "function") dialog.showModal();
+  });
+});
+
+document.querySelectorAll("[data-close-dialog]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    button.closest("dialog").close();
+  });
+});
+
+["flower","furniture"].forEach(function (type) {
+  const form = document.getElementById(type + "-request-form");
+  if (!form) return;
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const status = form.querySelector(".request-status");
+    const dictionary = translations[document.documentElement.lang] || translations.ru;
+    status.textContent = dictionary.request_prepared;
+  });
 });
