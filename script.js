@@ -220,19 +220,54 @@ bookingForm.addEventListener("submit", function (event) {
   bookingForm.reset();
 });
 
-document.querySelectorAll("[data-open-request]").forEach(function (button) {
-  button.addEventListener("click", function () {
-    const type = button.dataset.openRequest;
-    const dialog = document.getElementById(type === "flower" ? "flower-request-dialog" : "furniture-request-dialog");
-    const itemInput = document.getElementById(type === "flower" ? "flower-request-item" : "furniture-request-item");
-    if (itemInput && button.dataset.requestItem) itemInput.value = button.dataset.requestItem;
-    if (dialog && typeof dialog.showModal === "function") dialog.showModal();
-  });
+function openThemeRequest(button) {
+  const type = button.dataset.openRequest;
+  const theme = type === "flower" ? "flowers" : type;
+  const page = button.closest("[data-theme-page]");
+  if (page && !page.classList.contains("is-active")) return;
+  if (document.body.dataset.theme !== theme) return;
+
+  const dialogId = type === "flower" ? "flower-request-dialog" : "furniture-request-dialog";
+  const itemId = type === "flower" ? "flower-request-item" : "furniture-request-item";
+  const dialog = document.getElementById(dialogId);
+  const itemInput = document.getElementById(itemId);
+
+  if (itemInput) {
+    itemInput.value = button.dataset.requestItem || "";
+  }
+
+  if (!dialog) return;
+  if (typeof dialog.showModal === "function") {
+    if (!dialog.open) dialog.showModal();
+  } else {
+    dialog.setAttribute("open", "");
+  }
+}
+
+document.addEventListener("click", function (event) {
+  const requestButton = event.target.closest("[data-open-request]");
+  if (requestButton) {
+    event.preventDefault();
+    openThemeRequest(requestButton);
+    return;
+  }
+
+  const closeButton = event.target.closest("[data-close-dialog]");
+  if (closeButton) {
+    const dialog = closeButton.closest("dialog");
+    if (dialog) {
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    }
+  }
 });
 
-document.querySelectorAll("[data-close-dialog]").forEach(function (button) {
-  button.addEventListener("click", function () {
-    button.closest("dialog").close();
+document.querySelectorAll("dialog.request-dialog").forEach(function (dialog) {
+  dialog.addEventListener("click", function (event) {
+    if (event.target === dialog) {
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    }
   });
 });
 
