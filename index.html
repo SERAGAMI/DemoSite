@@ -1,32 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Demo House — барбершоп, цветы и мебель</title>
-  <meta name="description" content="Три пространства одной идеи: барбершоп, цветочный магазин и мебель для дома.">
-  <meta name="theme-color" content="#12141a">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2312141a'/><path d='M7 22V10h18v12H7zm3-9v6h12v-6H10z' fill='%23ff6b45'/></svg>">
+  <title>House of Three — барбершоп, флористика и мебель</title>
+  <meta name="description" content="Три независимых бренда: Demo Barbershop, Fleur Flowers и FORM Interior.">
+  <meta name="theme-color" content="#101115">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600;700;800&family=Oswald:wght@500;600&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-theme="barber">
   <a class="skip-link" href="#main-content" data-i18n="skip">К содержанию</a>
 
-  <header class="site-header">
-    <div class="theme-switcher" aria-label="Выбор раздела">
-      <button class="theme-button active" type="button" data-theme-target="barber">
-        <span class="theme-icon" aria-hidden="true">✂</span><span data-i18n="theme_barber">Барбершоп</span>
+  <aside class="brand-switcher" aria-label="Выбор сайта">
+    <div class="brand-switcher-inner">
+      <button class="brand-tab is-active" type="button" data-theme-target="barber">
+        <span class="brand-tab-mark">DB</span>
+        <span data-i18n="brand_barber">Барбершоп</span>
       </button>
-      <button class="theme-button" type="button" data-theme-target="flowers">
-        <span class="theme-icon" aria-hidden="true">✿</span><span data-i18n="theme_flowers">Цветы</span>
+      <button class="brand-tab" type="button" data-theme-target="flowers">
+        <span class="brand-tab-mark">F</span>
+        <span data-i18n="brand_flowers">Цветы</span>
       </button>
-      <button class="theme-button" type="button" data-theme-target="furniture">
-        <span class="theme-icon" aria-hidden="true">⌂</span><span data-i18n="theme_furniture">Мебель</span>
+      <button class="brand-tab" type="button" data-theme-target="furniture">
+        <span class="brand-tab-mark">FI</span>
+        <span data-i18n="brand_furniture">Мебель</span>
       </button>
-      <label class="language-picker">
+      <label class="language-control">
         <span class="sr-only" data-i18n="language">Язык</span>
         <select id="language-select" aria-label="Язык">
           <option value="ru">RU</option>
@@ -36,132 +38,191 @@
         </select>
       </label>
     </div>
-  </header>
+  </aside>
 
   <main id="main-content">
-    <div class="theme-page active" data-theme-page="barber">
-      <header class="sub-header">
-        <div class="wrap sub-header-inner">
-          <a class="brand" href="#barber-home">Demo Barbershop <span>Demo</span></a>
-          <nav class="sub-nav" aria-label="Навигация барбершопа">
-            <a href="#barber-services" data-i18n="nav_services">Услуги</a>
-            <a href="#barber-booking" data-i18n="nav_booking">Запись</a>
-            <a href="#barber-contacts" data-i18n="nav_contacts">Контакты</a>
-          </nav>
-        </div>
+    <section class="site-page barber-page is-active" data-theme-page="barber" aria-label="Demo Barbershop">
+      <header class="barber-header">
+        <a class="barber-logo" href="#barber-top" aria-label="Demo Barbershop">
+          <span>DEMO</span>
+          <b>BARBERSHOP</b>
+        </a>
+        <nav class="barber-nav" aria-label="Навигация барбершопа">
+          <a href="#barber-services" data-i18n="nav_services">Услуги</a>
+          <a href="#barber-work" data-i18n="nav_work">Работы</a>
+          <a href="#barber-booking" data-i18n="nav_booking">Запись</a>
+        </nav>
+        <a class="barber-book" data-wa-text="Здравствуйте! Хочу записаться в Demo Barbershop." data-i18n="book_now">ЗАПИСАТЬСЯ</a>
       </header>
 
-      <section class="barber-hero" id="barber-home">
-        <div class="wrap barber-hero-inner">
-          <p class="kicker" data-i18n="barber_location">Бишкек</p>
-          <h1 data-i18n="barber_title">Ровная стрижка к вашему часу</h1>
-          <p class="lede" data-i18n="barber_lead">Запись в WhatsApp, цены в сомах.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" data-wa-text="Здравствуйте! Хочу записаться в Demo Barbershop." data-i18n="whatsapp">Написать в WhatsApp</a>
-            <a class="btn btn-secondary" href="#barber-services" data-i18n="view_services">Смотреть услуги</a>
+      <div id="barber-top" class="barber-hero">
+        <div class="barber-hero-copy">
+          <p class="barber-kicker" data-i18n="barber_kicker">BARBERSHOP / БИШКЕК</p>
+          <h1 data-i18n="barber_title">CUT.<br>SHARP.<br>YOU.</h1>
+          <p data-i18n="barber_lead">Чёткий силуэт. Время, которое принадлежит только вам.</p>
+          <div class="barber-actions">
+            <a class="barber-primary" href="#barber-booking" data-i18n="barber_booking">Записаться</a>
+            <a class="barber-secondary" href="#barber-services" data-i18n="view_services">Услуги <span>→</span></a>
           </div>
         </div>
-      </section>
+        <div class="barber-hero-image" role="img" aria-label="Стильная мужская стрижка">
+          <span class="barber-stamp">EST.<br>2026</span>
+        </div>
+      </div>
 
-      <section class="section" id="barber-services">
-        <div class="wrap">
-          <h2 data-i18n="barber_services">Услуги и цены</h2>
-          <p class="section-lead" data-i18n="barber_services_lead">Шесть работ. Сумма на карточке — окончательная.</p>
-          <div class="card-grid barber-grid">
-            <article class="card"><h3 data-i18n="service_haircut">Мужская стрижка</h3><p data-i18n="service_haircut_desc">Фейд или классика, машинка и ножницы.</p><p class="price"><span>900</span> <small data-i18n="kgs">сом</small></p></article>
-            <article class="card"><h3 data-i18n="service_hair_beard">Стрижка и борода</h3><p data-i18n="service_hair_beard_desc">Волосы и борода за один визит.</p><p class="price"><span>1400</span> <small data-i18n="kgs">сом</small></p></article>
-            <article class="card"><h3 data-i18n="service_beard">Моделирование бороды</h3><p data-i18n="service_beard_desc">Контур, длина и чистое бритьё шеи.</p><p class="price"><span>700</span> <small data-i18n="kgs">сом</small></p></article>
-            <article class="card"><h3 data-i18n="service_shave">Бритьё</h3><p data-i18n="service_shave_desc">Опасная бритва и горячее полотенце.</p><p class="price"><span>800</span> <small data-i18n="kgs">сом</small></p></article>
-            <article class="card"><h3 data-i18n="service_kids">Детская стрижка</h3><p data-i18n="service_kids_desc">До 12 лет, в спокойном темпе.</p><p class="price"><span>600</span> <small data-i18n="kgs">сом</small></p></article>
-            <article class="card"><h3 data-i18n="service_style">Укладка</h3><p data-i18n="service_style_desc">Сушим и укладываем под ваш день.</p><p class="price"><span>400</span> <small data-i18n="kgs">сом</small></p></article>
-          </div>
+      <section class="barber-services" id="barber-services">
+        <header class="barber-section-head">
+          <p>01 / <span data-i18n="nav_services">Услуги</span></p>
+          <h2 data-i18n="barber_services_title">ВЫБЕРИ СВОЙ ВИД</h2>
+        </header>
+        <div class="barber-menu">
+          <article><span>01</span><div><h3 data-i18n="service_haircut">Мужская стрижка</h3><p data-i18n="haircut_desc">Фейд, классика или текстура</p></div><strong>900 <small data-i18n="kgs">сом</small></strong></article>
+          <article><span>02</span><div><h3 data-i18n="service_beard">Стрижка + борода</h3><p data-i18n="beard_desc">Волосы и борода за один визит</p></div><strong>1400 <small data-i18n="kgs">сом</small></strong></article>
+          <article><span>03</span><div><h3 data-i18n="service_shave">Традиционное бритьё</h3><p data-i18n="shave_desc">Горячее полотенце и опасная бритва</p></div><strong>800 <small data-i18n="kgs">сом</small></strong></article>
+          <article><span>04</span><div><h3 data-i18n="service_kids">Детская стрижка</h3><p data-i18n="kids_desc">До 12 лет, спокойно и бережно</p></div><strong>600 <small data-i18n="kgs">сом</small></strong></article>
         </div>
       </section>
 
-      <section class="section section-alt" id="barber-booking">
-        <div class="wrap booking-layout">
-          <div><h2 data-i18n="nav_booking">Запись</h2><p class="section-lead" data-i18n="barber_booking_lead">Имя, телефон и удобное время откроются в WhatsApp готовым сообщением.</p></div>
-          <form id="booking-form" class="booking-form">
-            <label><span data-i18n="name">Имя</span><input name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Асан"></label>
-            <label><span data-i18n="phone">Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="+996"></label>
-            <label class="field-wide"><span data-i18n="time">Удобное время</span><input name="time" type="text" required maxlength="80" placeholder="Суббота, после 15:00"></label>
-            <button class="btn btn-primary field-wide" type="submit" data-i18n="book_whatsapp">Записаться в WhatsApp</button>
-          </form>
+      <section class="barber-work" id="barber-work">
+        <div class="barber-work-copy">
+          <p>02 / <span data-i18n="nav_work">Работы</span></p>
+          <h2 data-i18n="barber_work_title">НЕ МАССА.<br>ИНДИВИДУАЛЬНОСТЬ.</h2>
+        </div>
+        <div class="barber-frames">
+          <figure><div class="barber-frame-one"></div><figcaption data-i18n="barber_style1">Clean fade</figcaption></figure>
+          <figure><div class="barber-frame-two"></div><figcaption data-i18n="barber_style2">Classic shape</figcaption></figure>
         </div>
       </section>
 
-      <section class="section" id="barber-contacts">
-        <div class="wrap contacts-layout">
-          <div><h2 data-i18n="nav_contacts">Контакты</h2><address>Demo Barbershop<br><span data-i18n="barber_address">г. Бишкек, мкр. Демо, д. 1</span></address><p class="hours" data-i18n="hours_everyday">Пн–Вс, 10:00–21:00</p></div>
-          <div class="contact-actions"><a class="btn btn-primary" href="https://2gis.kg/bishkek/search/Demo%20Barbershop" target="_blank" rel="noopener noreferrer" data-i18n="open_2gis">Открыть в 2GIS</a></div>
+      <section class="barber-booking" id="barber-booking">
+        <div>
+          <p>03 / <span data-i18n="nav_booking">Запись</span></p>
+          <h2 data-i18n="barber_time">ВОСПОЛЬЗУЙТЕСЬ СВОИМ ВРЕМЕНЕМ.</h2>
         </div>
+        <form id="booking-form" class="barber-form">
+          <label><span data-i18n="name">Имя</span><input name="name" required autocomplete="name" maxlength="80"></label>
+          <label><span data-i18n="phone">Телефон</span><input name="phone" required autocomplete="tel" maxlength="30"></label>
+          <label><span data-i18n="time">Время</span><input name="time" required maxlength="80"></label>
+          <button type="submit" data-i18n="book_whatsapp">ОТКРЫТЬ WHATSAPP</button>
+        </form>
       </section>
-    </div>
 
-    <div class="theme-page flower-theme" data-theme-page="flowers">
-      <header class="sub-header">
-        <div class="wrap sub-header-inner">
-          <a class="brand" href="#flower-home">Fleur <span>Ботаника</span></a>
-          <nav class="sub-nav"><a href="#flower-catalog" data-i18n="nav_catalog">Каталог</a><a href="#flower-story" data-i18n="nav_story">О нас</a><a href="#flower-contact" data-i18n="nav_contacts">Контакты</a></nav>
-        </div>
+      <footer class="barber-footer"><strong>DEMO BARBERSHOP</strong><span data-i18n="barber_address">Бишкек, ул. Демо, 1 · Пн—Вс 10:00—21:00</span></footer>
+    </section>
+
+    <section class="site-page flower-page" data-theme-page="flowers" aria-label="Fleur Floral Studio">
+      <header class="flower-header">
+        <a class="flower-logo" href="#flower-top"><span>Fleur</span><small data-i18n="flower_studio">floral studio</small></a>
+        <nav class="flower-nav" aria-label="Навигация цветочного магазина">
+          <a href="#flower-catalog" data-i18n="nav_catalog">Букеты</a>
+          <a href="#flower-story" data-i18n="nav_story">История</a>
+          <a href="#flower-contact" data-i18n="nav_contacts">Контакты</a>
+        </nav>
+        <a class="flower-bag" href="#flower-catalog" aria-label="Корзина">
+          <span data-i18n="cart">Корзина</span><b>0</b>
+        </a>
       </header>
-      <section class="flower-hero" id="flower-home">
-        <div class="wrap flower-hero-inner">
-          <div class="flower-copy">
-            <p class="kicker" data-i18n="flower_kicker">Свежие композиции</p>
-            <h1 data-i18n="flower_title">Цветы, которые говорят за вас</h1>
-            <p class="lede" data-i18n="flower_lead">Авторские букеты и цветочные подарки с доставкой по Бишкеку.</p>
-            <a class="btn flower-btn" href="#flower-catalog" data-i18n="choose_bouquet">Выбрать букет</a>
-          </div>
-          <figure class="hero-flower-image">
-            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=85" alt="Полевые цветы в прозрачной вазе" width="1000" height="1200">
-          </figure>
-        </div>
-      </section>
-      <section class="flower-strip" aria-label="Преимущества"><div class="wrap"><span data-i18n="flower_benefit1">Свежие цветы каждый день</span><span data-i18n="flower_benefit2">Доставка за 2 часа</span><span data-i18n="flower_benefit3">Оформление с любовью</span></div></section>
-      <section class="flower-section" id="flower-catalog">
-        <div class="wrap">
-          <div class="section-heading"><div><p class="kicker" data-i18n="flower_collection">Новая коллекция</p><h2 data-i18n="flower_picks">Популярные букеты</h2></div><a class="text-link" href="#flower-contact" data-i18n="custom_order">Заказать по концепции</a></div>
-          <div class="flower-grid">
-            <article class="flower-card"><img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=800&q=85" alt="Розовый букет"><div><p data-i18n="bouquet_pink">Нежный рассвет</p><strong>3 200 <small data-i18n="kgs">сом</small></strong></div></article>
-            <article class="flower-card featured"><img src="https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&w=800&q=85" alt="Букет белых и розовых цветов"><div><p data-i18n="bouquet_white">Белая история</p><strong>4 100 <small data-i18n="kgs">сом</small></strong></div></article>
-            <article class="flower-card"><img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=85" alt="Яркий весенний букет"><div><p data-i18n="bouquet_spring">Весенний свет</p><strong>2 800 <small data-i18n="kgs">сом</small></strong></div></article>
-          </div>
-        </div>
-      </section>
-      <section class="flower-story" id="flower-story"><div class="wrap story-layout"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1000&q=85" alt="Флорист собирает букет" width="1000" height="800"><div><p class="kicker" data-i18n="flower_story_kicker">Наш подход</p><h2 data-i18n="flower_story_title">Создаём цветы без шаблонов</h2><p data-i18n="flower_story_text">Каждая композиция собирается вручную. Мы выбираем фактуру, цвет и настроение для конкретного человека и важного момента.</p><a class="btn flower-btn" href="#flower-contact" data-i18n="ask_florist">Спросить флориста</a></div></div></section>
-      <footer class="theme-footer flower-footer" id="flower-contact"><div class="wrap"><div><strong>Fleur</strong><p data-i18n="footer_tagline">Цветы для важных моментов.</p></div><a class="btn flower-btn" href="https://wa.me/996703380217" target="_blank" rel="noopener noreferrer" data-i18n="order_whatsapp">Заказать в WhatsApp</a></div></footer>
-    </div>
 
-    <div class="theme-page furniture-theme" data-theme-page="furniture">
-      <header class="sub-header">
-        <div class="wrap sub-header-inner">
-          <a class="brand" href="#furniture-home">FORM <span data-i18n="furniture_brand">интерьер</span></a>
-          <nav class="sub-nav"><a href="#furniture-catalog" data-i18n="nav_catalog">Каталог</a><a href="#furniture-project" data-i18n="nav_project">Проект</a><a href="#furniture-contact" data-i18n="nav_contacts">Контакты</a></nav>
+      <div id="flower-top" class="flower-hero">
+        <div class="flower-hero-copy">
+          <p class="flower-kicker" data-i18n="flower_kicker">Доставка по Бишкеку · ежедневно</p>
+          <h1 data-i18n="flower_title">Цветы для<br><em>слова и молчания</em></h1>
+          <p data-i18n="flower_lead">Авторские букеты из сезонных цветов, собранные по настроению и человеку.</p>
+          <a class="flower-cta" href="#flower-catalog"><span data-i18n="choose_bouquet">Выбрать букет</span><b>→</b></a>
         </div>
-      </header>
-      <section class="furniture-hero" id="furniture-home">
-        <div class="wrap furniture-hero-inner">
-          <div><p class="kicker" data-i18n="furniture_kicker">Коллекция 2026</p><h1 data-i18n="furniture_title">Пространство для спокойной жизни</h1><p class="lede" data-i18n="furniture_lead">Мебель из натуральных материалов для дома и работы.</p><div class="hero-actions"><a class="btn furniture-btn" href="#furniture-catalog" data-i18n="view_catalog">Смотреть каталог</a><a class="text-link" href="#furniture-project" data-i18n="interior_project">О проекте интерьера</a></div></div>
-          <figure><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85" alt="Современная гостиная с деревянной мебелью" width="1200" height="900"></figure>
+        <figure class="flower-hero-photo"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=88" alt="Сезонные полевые цветы"></figure>
+        <aside class="flower-note"><span>01</span><p data-i18n="flower_note">Свежий срез · ручная сборка · бережная доставка</p></aside>
+      </div>
+
+      <section class="flower-catalog" id="flower-catalog">
+        <header class="flower-section-head">
+          <p data-i18n="flower_collection">Сезонная коллекция</p>
+          <h2 data-i18n="flower_picks">Выбор флориста</h2>
+        </header>
+        <div class="flower-products">
+          <article class="flower-product">
+            <a href="#flower-contact"><img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=88" alt="Нежный розовый букет"></a>
+            <div><h3 data-i18n="bouquet_pink">Нежный рассвет</h3><p>3 200 <span data-i18n="kgs">сом</span></p></div>
+          </article>
+          <article class="flower-product flower-product-tall">
+            <a href="#flower-contact"><img src="https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&w=900&q=88" alt="Белый букет"></a>
+            <div><h3 data-i18n="bouquet_white">Белая история</h3><p>4 100 <span data-i18n="kgs">сом</span></p></div>
+          </article>
+          <article class="flower-product">
+            <a href="#flower-contact"><img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=88" alt="Яркий весенний букет"></a>
+            <div><h3 data-i18n="bouquet_spring">Весенний свет</h3><p>2 800 <span data-i18n="kgs">сом</span></p></div>
+          </article>
         </div>
       </section>
+
+      <section class="flower-story" id="flower-story">
+        <figure><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1100&q=88" alt="Флорист собирает букет"></figure>
+        <div>
+          <p class="flower-kicker" data-i18n="flower_story_kicker">О мастерской</p>
+          <h2 data-i18n="flower_story_title">Без повторов.<br>Без шаблонов.</h2>
+          <p data-i18n="flower_story_text">Мы собираем композицию вокруг человека, а не вокруг коробки. Каждая форма и цветовая нота имеют смысл.</p>
+          <a class="flower-text-link" href="#flower-contact" data-i18n="ask_florist">Задать вопрос флористу →</a>
+        </div>
+      </section>
+
+      <footer class="flower-footer" id="flower-contact">
+        <a class="flower-logo" href="#flower-top"><span>Fleur</span></a>
+        <p data-i18n="flower_footer">Пн—Вс · с 09:00 до 21:00 · Бишкек</p>
+        <a class="flower-order" href="https://wa.me/996703380217" target="_blank" rel="noopener noreferrer" data-i18n="order_whatsapp">Заказать в WhatsApp</a>
+      </footer>
+    </section>
+
+    <section class="site-page furniture-page" data-theme-page="furniture" aria-label="FORM Furniture">
+      <header class="furniture-header">
+        <a class="furniture-logo" href="#furniture-top"><b>FORM</b><span data-i18n="furniture">Мебель</span></a>
+        <nav class="furniture-nav" aria-label="Навигация мебельного магазина">
+          <a href="#furniture-catalog" data-i18n="nav_catalog">Коллекция</a>
+          <a href="#furniture-project" data-i18n="nav_project">Проект</a>
+          <a href="#furniture-contact" data-i18n="nav_contacts">Контакты</a>
+        </nav>
+        <button class="furniture-menu-button" type="button" aria-label="Меню">MENU</button>
+      </header>
+
+      <div id="furniture-top" class="furniture-hero">
+        <div class="furniture-hero-copy">
+          <p data-i18n="furniture_kicker">НОВАЯ КОЛЛЕКЦИЯ / 2026</p>
+          <h1 data-i18n="furniture_title">Пространство<br>с правильными<br><i>линиями.</i></h1>
+          <a class="furniture-cta" href="#furniture-catalog" data-i18n="view_catalog">Смотреть коллекцию <span>↗</span></a>
+        </div>
+        <figure class="furniture-hero-photo"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=88" alt="Современная гостиная с деревянной мебелью"></figure>
+        <aside class="furniture-spec"><span>01</span><p data-i18n="furniture_material">Дуб · буковый шпон · натуральная ткань</p></aside>
+      </div>
+
       <section class="furniture-catalog" id="furniture-catalog">
-        <div class="wrap">
-          <div class="section-heading"><div><p class="kicker" data-i18n="furniture_edit">Редакция</p><h2 data-i18n="furniture_selected">Избранные предметы</h2></div></div>
-          <div class="product-grid">
-            <article class="product-card"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85" alt="Кремовый диван"><div><p data-i18n="product_sofa">Модульный диван LINE</p><strong>84 000 <small data-i18n="kgs">сом</small></strong></div></article>
-            <article class="product-card"><img src="https://images.unsplash.com/photo-1538688423619-a81d3f23454b?auto=format&fit=crop&w=900&q=85" alt="Обеденный стол из дерева"><div><p data-i18n="product_table">Стол ATELIER</p><strong>62 000 <small data-i18n="kgs">сом</small></strong></div></article>
-            <article class="product-card"><img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=900&q=85" alt="Деревянный стул"><div><p data-i18n="product_chair">Стул FRAME</p><strong>18 500 <small data-i18n="kgs">сом</small></strong></div></article>
-            <article class="product-card"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=85" alt="Минималистичный кабинет"><div><p data-i18n="product_desk">Стол WORK 120</p><strong>47 000 <small data-i18n="kgs">сом</small></strong></div></article>
-          </div>
+        <header class="furniture-section-head">
+          <p data-i18n="furniture_edit">Коллекция 01</p>
+          <h2 data-i18n="furniture_selected">Предметы для дома</h2>
+        </header>
+        <div class="furniture-products">
+          <article><a href="#furniture-project"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=88" alt="Модульный диван"></a><div><h3 data-i18n="product_sofa">Диван Line</h3><p>84 000 <span data-i18n="kgs">сом</span></p></div></article>
+          <article><a href="#furniture-project"><img src="https://images.unsplash.com/photo-1538688423619-a81d3f23454b?auto=format&fit=crop&w=900&q=88" alt="Обеденный стол"></a><div><h3 data-i18n="product_table">Стол Atelier</h3><p>62 000 <span data-i18n="kgs">сом</span></p></div></article>
+          <article><a href="#furniture-project"><img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=900&q=88" alt="Деревянный стул"></a><div><h3 data-i18n="product_chair">Стул Frame</h3><p>18 500 <span data-i18n="kgs">сом</span></p></div></article>
         </div>
       </section>
-      <section class="furniture-project" id="furniture-project"><div class="wrap project-layout"><div><p class="kicker" data-i18n="project_kicker">Пространство под ключ</p><h2 data-i18n="project_title">Подберём мебель для вашего интерьера</h2><p data-i18n="project_text">Приедем с образцами, измерим помещение и составим план расстановки с учётом света и ритма жизни.</p></div><ul><li data-i18n="project1">Бесплатная консультация</li><li data-i18n="project2">3D-планировка</li><li data-i18n="project3">Доставка и сборка</li></ul></div></section>
-      <footer class="theme-footer furniture-footer" id="furniture-contact"><div class="wrap"><div><strong>FORM</strong><p data-i18n="footer_furniture">Мебель для настоящего дома.</p></div><a class="btn furniture-btn" href="https://wa.me/996703380217" target="_blank" rel="noopener noreferrer" data-i18n="consult_whatsapp">Получить консультацию</a></div></footer>
-    </div>
-  </main>
 
+      <section class="furniture-project" id="furniture-project">
+        <div class="furniture-project-copy">
+          <p data-i18n="project_kicker">ИНДИВИДУАЛЬНЫЙ ПРОЕКТ</p>
+          <h2 data-i18n="project_title">Мебель должна подходить не только комнате.</h2>
+        </div>
+        <div class="furniture-project-process">
+          <span>01 <b data-i18n="project_consult">Консультация</b></span>
+          <span>02 <b data-i18n="project_plan">Планировка</b></span>
+          <span>03 <b data-i18n="project_delivery">Доставка и сборка</b></span>
+        </div>
+      </section>
+
+      <footer class="furniture-footer" id="furniture-contact">
+        <div><b>FORM</b><p data-i18n="furniture_footer">Мебель для интерьера и жизни.</p></div>
+        <a href="https://wa.me/996703380217" target="_blank" rel="noopener noreferrer" data-i18n="consult_whatsapp">Обсудить проект ↗</a>
+      </footer>
+    </section>
+  </main>
   <script src="script.js"></script>
 </body>
 </html>
