@@ -8,7 +8,8 @@
 *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
-body { margin: 0; font-family: var(--font); }
+html, body { max-width: 100%; overflow-x: clip; }
+body { margin: 0; font-family: var(--font); padding-bottom: env(safe-area-inset-bottom); }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
@@ -148,7 +149,7 @@ body[data-theme="furniture"] .language-control select { background: #514c44; col
 .furniture-logo b { font-size: 1.5rem; letter-spacing: -.04em; }
 .furniture-logo span { color: #847e73; font-size: .67rem; }
 .furniture-nav { display: flex; gap: 2.2rem; font-size: .76rem; font-weight: 700; }
-.furniture-menu-button { justify-self: end; border: 0; background: transparent; font: 700 .72rem "Urbanist", sans-serif; cursor: pointer; }
+.furniture-menu-button { justify-self: end; min-height: 2.75rem; display: inline-flex; align-items: center; border: 0; background: transparent; font: 700 .72rem "Urbanist", sans-serif; cursor: pointer; }
 .furniture-hero { position: relative; min-height: calc(100vh - 5.5rem); display: grid; grid-template-columns: 42% 58%; width: min(100% - 5rem, var(--max)); margin-inline: auto; padding-bottom: 3rem; }
 .furniture-hero-copy { align-self: center; padding-right: 10%; }
 .furniture-hero-copy > p { color: #8b7e6d; font-size: .68rem; font-weight: 800; letter-spacing: .14em; }
@@ -201,6 +202,41 @@ body[data-theme="furniture"] .language-control select { background: #514c44; col
 .furniture-dialog .dialog-submit { background: #302e29; }
 .request-status { min-height: 2.1rem; color: #777066; font-size: .72rem; line-height: 1.45; }
 
+@media (min-width: 56.01rem) {
+  .site-page section[id], .site-page div[id], .site-page footer[id] { scroll-margin-top: 1.5rem; }
+  .brand-tab { transition: background-color .18s ease, color .18s ease, transform .18s ease; }
+  .brand-tab:hover { transform: translateY(-1px); }
+  .flower-product img,.furniture-products img { transition: transform .55s ease, filter .55s ease; }
+  .flower-product > button:hover img,.furniture-products article > button:hover img { transform: scale(1.025); filter: saturate(.92); }
+}
+
+@media (min-width: 40.01rem) and (max-width: 56rem) {
+  .brand-switcher { left: 50%; right: auto; transform: translateX(-50%); bottom: 1rem; }
+  .brand-tab { min-width: 3.2rem; justify-content: center; }
+  .brand-tab > span:last-child { display: inline; }
+  .barber-hero { grid-template-columns: 56% 44%; }
+  .barber-hero-copy { padding-right: 2.25rem; }
+  .barber-hero h1 { font-size: clamp(4.8rem,11vw,7rem); }
+  .barber-work { grid-template-columns: 42% 58%; }
+  .barber-frames { grid-template-columns: 1fr 1fr; }
+  .barber-frames figure { min-height: 29rem; }
+  .flower-hero { grid-template-columns: 52% 48%; }
+  .flower-hero h1 { font-size: clamp(4.2rem,8vw,6.2rem); }
+  .flower-hero-photo { min-height: 31rem; }
+  .flower-products { gap: 1rem; }
+  .flower-product > button { height: 21rem; }
+  .flower-product-tall > button { height: 25rem; }
+  .flower-story { grid-template-columns: 50% 50%; }
+  .flower-story > div { padding-inline: 2.5rem; }
+  .furniture-hero { grid-template-columns: 48% 52%; }
+  .furniture-hero h1 { font-size: clamp(4.2rem,8vw,6.2rem); }
+  .furniture-hero-photo { min-height: 32rem; }
+  .furniture-products { gap: .8rem; }
+  .furniture-products article > button { height: 23rem; }
+  .furniture-project { grid-template-columns: 54% 46%; }
+  .request-dialog-shell { padding: 2.5rem; }
+}
+
 @media (max-width: 56rem) {
   .brand-tab > span:last-child { display: none; }
   .brand-tab { padding: 0 .25rem; }
@@ -222,17 +258,26 @@ body[data-theme="furniture"] .language-control select { background: #514c44; col
 @media (max-width: 40rem) {
   .brand-switcher-inner { gap: .15rem; }
   .brand-tab-mark { width: 1.9rem; height: 1.9rem; }
+  .brand-tab { min-height: 2.65rem; }
+  .language-control select { min-height: 2.65rem; }
+  .brand-switcher { left: .55rem; right: .55rem; bottom: calc(.55rem + env(safe-area-inset-bottom)); }
+  .brand-switcher-inner { width: 100%; justify-content: space-between; }
+  .brand-tab { flex: 1; justify-content: center; }
 
-  .barber-header { height: 4.5rem; }
+  .barber-header { height: 7.25rem; grid-template-columns: 1fr auto; grid-template-rows: 4.25rem 3rem; }
+  .barber-nav { grid-column: 1/-1; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #34353b; }
+  .barber-nav a { min-height: 3rem; display: flex; align-items: center; font-size: .68rem; }
   .barber-logo span { font-size: 1.35rem; }
   .barber-logo b { display: none; }
   .barber-book { padding: .65rem .75rem; font-size: .64rem; }
   .barber-hero { min-height: auto; grid-template-columns: 1fr; }
   .barber-hero-copy { padding: 4.5rem 0 3rem; }
-  .barber-hero h1 { font-size: 4.7rem; }
+  .barber-hero h1 { font-size: clamp(3.7rem,18vw,4.7rem); }
   .barber-hero-image { min-height: 29rem; margin: 0 0 1rem; clip-path: none; }
   .barber-actions { align-items: stretch; flex-direction: column; }
   .barber-primary { width: 100%; }
+  .barber-primary,.barber-secondary,.barber-book { min-height: 3.15rem; }
+  .barber-secondary { display: flex; align-items: center; justify-content: center; }
   .barber-services { padding: 4rem 1rem; }
   .barber-section-head { grid-template-columns: 1fr; gap: 1.2rem; }
   .barber-section-head h2 { font-size: 3.3rem; }
@@ -246,14 +291,17 @@ body[data-theme="furniture"] .language-control select { background: #514c44; col
   .barber-booking { grid-template-columns: 1fr; gap: 2.2rem; padding: 4rem 1rem; }
   .barber-form { grid-template-columns: 1fr; }
   .barber-form button { grid-column: auto; }
+  .barber-form input { min-height: 3.25rem; }
   .barber-footer { height: auto; min-height: 7rem; flex-direction: column; align-items: flex-start; justify-content: center; gap: .5rem; padding-inline: 1rem; }
 
-  .flower-header { height: 4.8rem; width: calc(100% - 2rem); grid-template-columns: 1fr auto; }
-  .flower-nav { display: none; }
+  .flower-header { height: 7.25rem; width: calc(100% - 2rem); grid-template-columns: 1fr auto; grid-template-rows: 4.25rem 3rem; }
+  .flower-nav { grid-column: 1/-1; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #d7dacb; font-size: .72rem; }
+  .flower-nav a { min-height: 3rem; display: flex; align-items: center; }
   .flower-bag span { display: none; }
   .flower-hero { min-height: auto; width: calc(100% - 2rem); grid-template-columns: 1fr; padding: 3.5rem 0 1.5rem; }
   .flower-hero-copy { padding: 0 0 2.5rem; }
-  .flower-hero h1 { font-size: 4.1rem; }
+  .flower-hero h1 { font-size: clamp(3.5rem,16vw,4.1rem); }
+  .flower-cta { width: 100%; min-height: 3.5rem; }
   .flower-hero-photo { min-height: 27rem; border-radius: 12rem 12rem .25rem .25rem; }
   .flower-note { display: none; }
   .flower-catalog { padding: 4.5rem 1rem; }
@@ -267,12 +315,17 @@ body[data-theme="furniture"] .language-control select { background: #514c44; col
   .flower-story h2 { font-size: 4rem; }
   .flower-footer { height: auto; min-height: 9rem; grid-template-columns: 1fr auto; gap: 1rem; padding-inline: 1rem; }
   .flower-footer p { display: none; }
+  .flower-footer { padding-bottom: calc(4.7rem + env(safe-area-inset-bottom)); }
+  .flower-order { min-height: 2.75rem; }
 
-  .furniture-header { height: 4.8rem; width: calc(100% - 2rem); grid-template-columns: 1fr auto; }
-  .furniture-nav { display: none; }
+  .furniture-header { height: 7.25rem; width: calc(100% - 2rem); grid-template-columns: 1fr auto; grid-template-rows: 4.25rem 3rem; }
+  .furniture-nav { grid-column: 1/-1; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #d4cdc2; font-size: .72rem; }
+  .furniture-nav a { min-height: 3rem; display: flex; align-items: center; }
+  .furniture-menu-button { min-width: 3.25rem; min-height: 3.25rem; }
   .furniture-hero { min-height: auto; width: calc(100% - 2rem); grid-template-columns: 1fr; padding: 3.5rem 0 1.5rem; }
   .furniture-hero-copy { padding: 0 0 2.5rem; }
-  .furniture-hero h1 { font-size: 4.1rem; }
+  .furniture-hero h1 { font-size: clamp(3.5rem,16vw,4.1rem); }
+  .furniture-cta { width: 100%; justify-content: space-between; min-height: 3.5rem; }
   .furniture-hero-photo { min-height: 27rem; }
   .furniture-spec { display: none; }
   .furniture-catalog { padding: 4.5rem 1rem; }
@@ -285,6 +338,15 @@ body[data-theme="furniture"] .language-control select { background: #514c44; col
   .furniture-project-copy h2 { font-size: 3.8rem; }
   .furniture-footer { min-height: 9rem; padding-inline: 1rem; gap: 1rem; }
   .furniture-footer a { min-height: 3.2rem; padding-inline: .8rem; }
+  .furniture-footer { padding-bottom: calc(4.7rem + env(safe-area-inset-bottom)); }
+  .furniture-footer button { min-height: 3.5rem; }
+
+  .request-dialog { width: calc(100% - 1rem); max-height: calc(100dvh - 1rem); margin: auto .5rem .5rem; }
+  .request-dialog-shell { max-height: calc(100dvh - 1rem); overflow-y: auto; padding: 1.75rem 1.1rem 1.1rem; }
+  .request-dialog h2 { padding-right: 2.5rem; font-size: 2.8rem; }
+  .request-dialog-shell input { height: 3.25rem; }
+  .request-dialog-shell textarea { min-height: 5.25rem; }
+  .dialog-submit { min-height: 3.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
