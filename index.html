@@ -128,7 +128,7 @@
           <p class="flower-kicker" data-i18n="flower_kicker">Доставка по Бишкеку · ежедневно</p>
           <h1 data-i18n="flower_title">Цветы для<br><em>слова и молчания</em></h1>
           <p data-i18n="flower_lead">Авторские букеты из сезонных цветов, собранные по настроению и человеку.</p>
-          <a class="flower-cta" href="#flower-catalog"><span data-i18n="choose_bouquet">Выбрать букет</span><b>→</b></a>
+          <button class="flower-cta" type="button" data-open-request="flower"><span data-i18n="choose_bouquet">Выбрать букет</span><b>→</b></button>
         </div>
         <figure class="flower-hero-photo"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=88" alt="Сезонные полевые цветы"></figure>
         <aside class="flower-note"><span>01</span><p data-i18n="flower_note">Свежий срез · ручная сборка · бережная доставка</p></aside>
@@ -141,15 +141,15 @@
         </header>
         <div class="flower-products">
           <article class="flower-product">
-            <a href="#flower-contact"><img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=88" alt="Нежный розовый букет"></a>
+            <button type="button" data-open-request="flower" data-request-item="Нежный рассвет"><img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=88" alt="Нежный розовый букет"></button>
             <div><h3 data-i18n="bouquet_pink">Нежный рассвет</h3><p>3 200 <span data-i18n="kgs">сом</span></p></div>
           </article>
           <article class="flower-product flower-product-tall">
-            <a href="#flower-contact"><img src="https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&w=900&q=88" alt="Белый букет"></a>
+            <button type="button" data-open-request="flower" data-request-item="Белая история"><img src="https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&w=900&q=88" alt="Белый букет"></button>
             <div><h3 data-i18n="bouquet_white">Белая история</h3><p>4 100 <span data-i18n="kgs">сом</span></p></div>
           </article>
           <article class="flower-product">
-            <a href="#flower-contact"><img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=88" alt="Яркий весенний букет"></a>
+            <button type="button" data-open-request="flower" data-request-item="Весенний свет"><img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=88" alt="Яркий весенний букет"></button>
             <div><h3 data-i18n="bouquet_spring">Весенний свет</h3><p>2 800 <span data-i18n="kgs">сом</span></p></div>
           </article>
         </div>
@@ -161,15 +161,28 @@
           <p class="flower-kicker" data-i18n="flower_story_kicker">О мастерской</p>
           <h2 data-i18n="flower_story_title">Без повторов.<br>Без шаблонов.</h2>
           <p data-i18n="flower_story_text">Мы собираем композицию вокруг человека, а не вокруг коробки. Каждая форма и цветовая нота имеют смысл.</p>
-          <a class="flower-text-link" href="#flower-contact" data-i18n="ask_florist">Задать вопрос флористу →</a>
+          <button class="flower-text-link" type="button" data-open-request="flower" data-i18n="ask_florist">Задать вопрос флористу →</button>
         </div>
       </section>
 
       <footer class="flower-footer" id="flower-contact">
         <a class="flower-logo" href="#flower-top"><span>Fleur</span></a>
         <p data-i18n="flower_footer">Пн—Вс · с 09:00 до 21:00 · Бишкек</p>
-        <a class="flower-order" href="https://wa.me/996703380217" target="_blank" rel="noopener noreferrer" data-i18n="order_whatsapp">Заказать в WhatsApp</a>
+        <button class="flower-order" type="button" data-open-request="flower" data-i18n="order_whatsapp">Заказать букет</button>
       </footer>
+      <dialog class="request-dialog flower-dialog" id="flower-request-dialog">
+        <form method="dialog" class="request-dialog-shell" id="flower-request-form">
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть">×</button>
+          <p class="dialog-kicker" data-i18n="flower_request_kicker">FLEUR / ЗАПРОС</p>
+          <h2 data-i18n="flower_request_title">Заказать букет</h2>
+          <label><span data-i18n="request_name">Имя</span><input name="name" required maxlength="80"></label>
+          <label><span data-i18n="request_contact">Контакт для связи</span><input name="contact" required maxlength="120" placeholder="+996 / @username"></label>
+          <label><span data-i18n="request_item">Букет или повод</span><input id="flower-request-item" name="item" maxlength="120"></label>
+          <label><span data-i18n="request_message">Комментарий</span><textarea name="message" rows="3" maxlength="500"></textarea></label>
+          <button class="dialog-submit" type="submit" data-i18n="request_prepare">Подготовить запрос</button>
+          <p class="request-status" role="status" aria-live="polite" data-i18n="request_local_notice">Форма работает локально: данные не отправляются и не сохраняются.</p>
+        </form>
+      </dialog>
     </section>
 
     <section class="site-page furniture-page" data-theme-page="furniture" aria-label="FORM Furniture">
@@ -187,7 +200,7 @@
         <div class="furniture-hero-copy">
           <p data-i18n="furniture_kicker">НОВАЯ КОЛЛЕКЦИЯ / 2026</p>
           <h1 data-i18n="furniture_title">Пространство<br>с правильными<br><i>линиями.</i></h1>
-          <a class="furniture-cta" href="#furniture-catalog" data-i18n="view_catalog">Смотреть коллекцию <span>↗</span></a>
+          <button class="furniture-cta" type="button" data-open-request="furniture" data-i18n="view_catalog">Смотреть коллекцию <span>↗</span></button>
         </div>
         <figure class="furniture-hero-photo"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=88" alt="Современная гостиная с деревянной мебелью"></figure>
         <aside class="furniture-spec"><span>01</span><p data-i18n="furniture_material">Дуб · буковый шпон · натуральная ткань</p></aside>
@@ -199,9 +212,9 @@
           <h2 data-i18n="furniture_selected">Предметы для дома</h2>
         </header>
         <div class="furniture-products">
-          <article><a href="#furniture-project"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=88" alt="Модульный диван"></a><div><h3 data-i18n="product_sofa">Диван Line</h3><p>84 000 <span data-i18n="kgs">сом</span></p></div></article>
-          <article><a href="#furniture-project"><img src="https://images.unsplash.com/photo-1538688423619-a81d3f23454b?auto=format&fit=crop&w=900&q=88" alt="Обеденный стол"></a><div><h3 data-i18n="product_table">Стол Atelier</h3><p>62 000 <span data-i18n="kgs">сом</span></p></div></article>
-          <article><a href="#furniture-project"><img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=900&q=88" alt="Деревянный стул"></a><div><h3 data-i18n="product_chair">Стул Frame</h3><p>18 500 <span data-i18n="kgs">сом</span></p></div></article>
+          <article><button type="button" data-open-request="furniture" data-request-item="Диван Line"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=88" alt="Модульный диван"></button><div><h3 data-i18n="product_sofa">Диван Line</h3><p>84 000 <span data-i18n="kgs">сом</span></p></div></article>
+          <article><button type="button" data-open-request="furniture" data-request-item="Стол Atelier"><img src="https://images.unsplash.com/photo-1538688423619-a81d3f23454b?auto=format&fit=crop&w=900&q=88" alt="Обеденный стол"></button><div><h3 data-i18n="product_table">Стол Atelier</h3><p>62 000 <span data-i18n="kgs">сом</span></p></div></article>
+          <article><button type="button" data-open-request="furniture" data-request-item="Стул Frame"><img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=900&q=88" alt="Деревянный стул"></button><div><h3 data-i18n="product_chair">Стул Frame</h3><p>18 500 <span data-i18n="kgs">сом</span></p></div></article>
         </div>
       </section>
 
@@ -219,8 +232,21 @@
 
       <footer class="furniture-footer" id="furniture-contact">
         <div><b>FORM</b><p data-i18n="furniture_footer">Мебель для интерьера и жизни.</p></div>
-        <a href="https://wa.me/996703380217" target="_blank" rel="noopener noreferrer" data-i18n="consult_whatsapp">Обсудить проект ↗</a>
+        <button type="button" data-open-request="furniture" data-i18n="consult_whatsapp">Обсудить проект ↗</button>
       </footer>
+      <dialog class="request-dialog furniture-dialog" id="furniture-request-dialog">
+        <form method="dialog" class="request-dialog-shell" id="furniture-request-form">
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть">×</button>
+          <p class="dialog-kicker" data-i18n="furniture_request_kicker">FORM / ЗАПРОС</p>
+          <h2 data-i18n="furniture_request_title">Выбрать мебель</h2>
+          <label><span data-i18n="request_name">Имя</span><input name="name" required maxlength="80"></label>
+          <label><span data-i18n="request_contact">Контакт для связи</span><input name="contact" required maxlength="120" placeholder="+996 / @username"></label>
+          <label><span data-i18n="request_item">Предмет или тип помещения</span><input id="furniture-request-item" name="item" maxlength="120"></label>
+          <label><span data-i18n="request_message">Комментарий</span><textarea name="message" rows="3" maxlength="500"></textarea></label>
+          <button class="dialog-submit" type="submit" data-i18n="request_prepare">Подготовить запрос</button>
+          <p class="request-status" role="status" aria-live="polite" data-i18n="request_local_notice">Форма работает локально: данные не отправляются и не сохраняются.</p>
+        </form>
+      </dialog>
     </section>
   </main>
   <script src="script.js"></script>
